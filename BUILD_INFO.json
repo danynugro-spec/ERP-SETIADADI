@@ -1,0 +1,23 @@
+{
+  "application": "ERP Penggilingan Padi PRO+",
+  "company": "CV. SETIA DADI",
+  "version": "2.0.0",
+  "build": "20260623",
+  "codename": "STABLE",
+  "sprint": "v2.0 Single Source of Truth",
+  "status": "PRODUCTION",
+  "database": "LocalStorage",
+  "offline": true,
+  "new_in_v2": [
+    "Master Barang — tabel barang terpusat",
+    "getBarang() — helper Single Source of Truth",
+    "getKategoriBarang() — resolusi kategori otomatis",
+    "getKategoriPembelian() — kategori pembelian berdasarkan rekaman aktual",
+    "getMutasiHistory() — kategori fixed untuk pembelian, penjualan, produksi",
+    "Menir & Bekatul = Produk Samping (bukan Beras)",
+    "PK = kategori PK (bukan Produk Samping)",
+    "Nav: Data Master > Master Barang",
+    "CRUD Master Barang + Sync ke jenis arrays",
+    "Auto-migration: masterBarang dibangun dari jenisGabah/jenisBeras/jenisSamping"
+  ]
+}
