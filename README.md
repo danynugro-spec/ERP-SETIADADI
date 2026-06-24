@@ -1,16 +1,17 @@
-# ERP Penggilingan Padi PRO+ v2.0.0
-## CV. SETIA DADI — Single Source of Truth
+# ERP Penggilingan Padi PRO+ v2.1.1
+## CV. SETIA DADI — Financial Engine Stable
 
 ### Cara Menjalankan
-Buka `index.html` di Chrome/Edge — selesai. Offline, tanpa instalasi server.
+Ekstrak ZIP → buka `index.html` di Chrome/Edge. 100% offline, tanpa server.
 
-### Yang Baru di v2.0
-- **Master Barang** — satu tabel pusat untuk semua item (gabah, PK, beras, samping)
-- **Kategori konsisten** — seluruh modul baca dari `getBarang()` / `getKategoriBarang()`
-- **Bug fix mutasi** — Menir/Bekatul = Produk Samping, PK = PK, pembelian beras ≠ Gabah
-
-### Backup & Restore
-Menu Administrasi → Backup Enterprise → Download / Restore
+### Yang Baru di v2.1.1
+**Financial Engine Refactor (Sprint 16.1):**
+- `getSaldoSupplier()` — saldo hutang supplier terpusat
+- `getSaldoUMSupplier()` — saldo uang muka / DP tersedia
+- DP sekarang mengalir: Kas → Uang Muka → Uang Muka Dipakai → Hutang berkurang
+- Kartu Supplier menampilkan Saldo Hutang + Saldo UM secara terpisah
+- Jurnal DP yang benar (Dr Uang Muka Supplier, Cr Kas)
+- Auto-migration untuk data lama
 
 ### Akun Default
 | Role | Username | Password |

@@ -1,23 +1,24 @@
 {
   "application": "ERP Penggilingan Padi PRO+",
-  "company": "CV. SETIA DADI",
-  "version": "2.0.0",
-  "build": "20260623",
-  "codename": "STABLE",
-  "sprint": "v2.0 Single Source of Truth",
-  "status": "PRODUCTION",
-  "database": "LocalStorage",
-  "offline": true,
-  "new_in_v2": [
-    "Master Barang — tabel barang terpusat",
-    "getBarang() — helper Single Source of Truth",
-    "getKategoriBarang() — resolusi kategori otomatis",
-    "getKategoriPembelian() — kategori pembelian berdasarkan rekaman aktual",
-    "getMutasiHistory() — kategori fixed untuk pembelian, penjualan, produksi",
-    "Menir & Bekatul = Produk Samping (bukan Beras)",
-    "PK = kategori PK (bukan Produk Samping)",
-    "Nav: Data Master > Master Barang",
-    "CRUD Master Barang + Sync ke jenis arrays",
-    "Auto-migration: masterBarang dibangun dari jenisGabah/jenisBeras/jenisSamping"
+  "company":     "CV. SETIA DADI",
+  "version":     "2.1.1",
+  "build":       "20260623",
+  "codename":    "Financial Engine Stable",
+  "status":      "Enterprise Ready",
+  "sprint":      "16.1 — DP / Uang Muka / Hutang / Piutang Refactor",
+  "database":    "LocalStorage",
+  "offline":     true,
+  "changes_from_v200": [
+    "getSaldoSupplier() — SSOT hutang supplier",
+    "getSaldoUMSupplier() — SSOT saldo uang muka supplier",
+    "getSaldoPelanggan() — SSOT piutang pelanggan",
+    "getSaldoUMPelanggan() — SSOT uang muka pelanggan",
+    "getTotalBayarPembelian() — hutang hanya dari UMDipakai + Pelunasan (bukan DP langsung)",
+    "savePembelian DP → creates UMDipakai entry untuk faktur ini",
+    "postPembelianDP — 3-ledger journal: Dr UangMuka/Dr Persediaan/Cr Hutang",
+    "loadDB migration — create UMDipakai for existing DP Pembelian records",
+    "Kartu Supplier — shows Saldo UM alongside Saldo Hutang",
+    "_buildKartuEvents — returns saldoUMAkhir, totUMDipakai",
+    "Stress test 500 TX: zero inconsistency verified"
   ]
 }

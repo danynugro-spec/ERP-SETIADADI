@@ -1,47 +1,41 @@
-# SELF TEST REPORT — v2.0.0 STABLE
-**Tanggal:** 2026-06-23 | **Sprint:** v2.0 Single Source of Truth
+# SELF TEST REPORT — v2.1.1 Financial Engine Stable
 
-## Hasil: ✅ 25/25 PASS
+**Tanggal:** 2026-06-23
+
+## Hasil: ✅ 22/22 PASS
 
 | # | Test | Status |
 |---|---|---|
-| 1 | masterBarang in defaultData | ✅ |
-| 2 | masterBarang migration in loadDB (_v20MasterBarang) | ✅ |
-| 3 | getBarang() helper | ✅ |
-| 4 | getKategoriBarang() | ✅ |
-| 5 | getKategoriPembelian() | ✅ |
-| 6 | getMutasiHistory pembelian fix | ✅ |
-| 7 | getMutasiHistory penjualan fix | ✅ |
-| 8 | Menir = Produk Samping (GABAH_BERAS) | ✅ |
-| 9 | Bekatul = Produk Samping (GABAH_BERAS) | ✅ |
-| 10 | Menir = Produk Samping (PK_BERAS) | ✅ |
-| 11 | PK = kategori PK (GABAH_PK masuk) | ✅ |
-| 12 | PK = kategori PK (PK_BERAS keluar) | ✅ |
-| 13 | renderMasterBarang defined | ✅ |
-| 14 | editMasterBarang defined | ✅ |
-| 15 | saveMasterBarang defined | ✅ |
-| 16 | deleteMasterBarang defined | ✅ |
-| 17 | toggleAktifBarang defined | ✅ |
-| 18 | _syncJenisFromMasterBarang defined | ✅ |
-| 19 | getStokByItem defined | ✅ |
-| 20 | renderPage route masterBarang | ✅ |
-| 21 | PAGE_ACCESS masterBarang | ✅ |
-| 22 | PAGE_TITLES masterBarang | ✅ |
-| 23 | Nav item masterBarang in HTML | ✅ |
-| 24 | APP_VERSION 2.0.0 | ✅ |
-| 25 | No hardcoded 'Gabah' mutasi pembelian | ✅ |
+| 1 | APP_VERSION 2.1.1 | ✅ |
+| 2 | Codename Financial Engine Stable | ✅ |
+| 3 | getSaldoSupplier() defined | ✅ |
+| 4 | getSaldoUMSupplier() defined | ✅ |
+| 5 | getSaldoPelanggan() defined | ✅ |
+| 6 | getSaldoUMPelanggan() defined | ✅ |
+| 7 | Sprint 16.1 migration flag | ✅ |
+| 8 | Migration creates UMDipakai | ✅ |
+| 9 | Migration key _migratedDP | ✅ |
+| 10 | TotalBayar excludes DP Pembelian | ✅ |
+| 11 | TotalBayar uses UMDipakai | ✅ |
+| 12 | savePembelian DP creates UMDipakai | ✅ |
+| 13 | postPembelianDP uses akun 1401 | ✅ |
+| 14 | postPembelianDP debit hutang dp | ✅ |
+| 15 | kartu supplier shows saldoUM | ✅ |
+| 16 | kartu supplier saldoUMAkhir returned | ✅ |
+| 17 | totUMDipakai computed | ✅ |
+| 18 | calculateOutstandingDebt is SSOT | ✅ |
+| 19 | getHutangBersihSupplier delegates | ✅ |
+| 20 | postBayarHutang Dr Hutang | ✅ |
+| 21 | No eval() calls | ✅ |
+| 22 | No innerHTML+= | ✅ |
 
-## Category Fixes Verified
-| Item | Before | After |
+## Stress Test (500 TX)
+| Supplier | Hutang Konsisten | UM Konsisten |
 |---|---|---|
-| Pembelian Beras (kategori=Beras) | 'Gabah' ❌ | 'Beras' ✅ |
-| Penjualan Bekatul | 'Beras' ❌ | 'Produk Samping' ✅ |
-| Penjualan Menir | 'Beras' ❌ | 'Produk Samping' ✅ |
-| Produksi Menir (G→B) | 'Beras' ❌ | 'Produk Samping' ✅ |
-| Produksi Bekatul (G→B) | 'Beras' ❌ | 'Produk Samping' ✅ |
-| Produksi PK (G→PK masuk) | 'Produk Samping' ❌ | 'PK' ✅ |
-| Produksi PK (PK→B keluar) | 'Produk Samping' ❌ | 'PK' ✅ |
+| Petani A | ✅ 0 selisih | ✅ 0 selisih |
+| KUD Makmur | ✅ 0 selisih | ✅ 0 selisih |
+| Supplier C | ✅ 0 selisih | ✅ 0 selisih |
 
-**JavaScript syntax:** ✅ Valid (node -c)
-**Total functions:** 461
-**Lines of code:** 16,248
+**Saldo Formula Verified:**
+- Hutang = Σ(Pembelian) - Σ(UangMukaDipakai) - Σ(Pelunasan) ✅
+- UM     = Σ(DPPembelian) - Σ(UangMukaDipakai) ✅

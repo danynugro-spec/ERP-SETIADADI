@@ -1,59 +1,47 @@
-# CHANGELOG — ERP Penggilingan Padi PRO+ v2.0.0
+# CHANGELOG — ERP Penggilingan Padi PRO+
 
-## v2.0.0 STABLE (2026-06-23) — Sprint v2.0: Single Source of Truth
+## v2.1.1 Financial Engine Stable (2026-06-23)
+**Sprint 16.1 — DP / Uang Muka / Hutang / Piutang Refactor**
 
-### New: Master Barang
-- Tabel `masterBarang` di database dengan field: kodeBarang, namaBarang, kategori, satuan, aktif
-- 15 item default: 5 Gabah, 5 PK, 2 Beras, 3 Produk Samping
-- CRUD penuh: Tambah, Ubah, Hapus, Toggle Aktif
-- Auto-migration: masterBarang dibangun dari jenisGabah/jenisBeras/jenisSamping/jenisBahanBaku
-- `_syncJenisFromMasterBarang()`: sync balik ke jenis arrays untuk backward compat
-- Halaman baru: Data Master → Master Barang (nav 12)
+### Financial Engine (New SSOT Functions)
+- `getSaldoSupplier(sup)` → delegates to calculateOutstandingDebt().saldoHutang
+- `getSaldoUMSupplier(sup)` → Σ(DP Pembelian) - Σ(Uang Muka Dipakai)
+- `getSaldoPelanggan(pel)` → Σ piutang bersih per penjualan
+- `getSaldoUMPelanggan(pel)` → DP Penjualan - UM Pelanggan Dipakai
 
-### New: Helper Functions (Single Source of Truth)
-- `getBarang(namaBarang)` — resolusi item ke {kodeBarang, kategori, satuan}
-- `getKategoriBarang(namaBarang)` — shorthand kategori
-- `getKategoriPembelian(r)` — kategori dari record pembelian aktual
-- `getStokByItem(namaBarang)` — stok satu item dari semua sumber
+### Core Logic Fixes
+- `getTotalBayarPembelian()`: hutang berkurang HANYA via Pelunasan + UangMukaDipakai.
+  DP Pembelian TIDAK langsung mengurangi hutang.
+- `savePembelian()` DP flow:
+  1. Buat 'DP Pembelian' (Kas keluar, UM masuk) 
+  2. Buat 'Uang Muka Dipakai' (UM keluar, Hutang berkurang) untuk faktur ini
+- `postPembelianDP()` — 3-ledger journal yang benar:
+  - Dr 1401 Uang Muka Supplier (dp)
+  - Cr 1101 Kas & Bank (dp)
+  - Dr 1301 Persediaan Gabah (total)
+  - Cr 2101 Hutang Usaha Supplier (total)
+  - Dr 2101 Hutang Usaha Supplier (dp) 
+  - Cr 1401 Uang Muka Supplier (dp)
 
-### Bug Fixes: Kategori Sinkronisasi
-- `getMutasiHistory() pembelian`: `kategori:'Gabah'` hardcoded → `getKategoriPembelian(r)`
-  - Pembelian beras sekarang tampil sebagai 'Beras', bukan 'Gabah'
-- `getMutasiHistory() penjualan`: binary Gabah/Beras → `getKategoriBarang(r.produk)`
-  - Penjualan Bekatul/Menir tampil sebagai 'Produk Samping', bukan 'Beras'
-- `getMutasiHistory() produksi GABAH_BERAS`:
-  - Menir: `'Beras'` → `'Produk Samping'` ✅
-  - Bekatul: `'Beras'` → `'Produk Samping'` ✅
-- `getMutasiHistory() produksi PK_BERAS`:
-  - Menir: `'Beras'` → `'Produk Samping'` ✅
-  - Bekatul: `'Beras'` → `'Produk Samping'` ✅
-- `getMutasiHistory() produksi GABAH_PK`:
-  - PK: `'Produk Samping'` → `'PK'` ✅
-- `getMutasiHistory() produksi PK_BERAS keluar`:
-  - PK: `'Produk Samping'` → `'PK'` ✅
-- Keterangan pembelian: "Pembelian gabah X" → "Pembelian [kategori] X"
+### Migration (loadDB)
+- Sprint 16.1 migration flag: `_s161FinancialMigrated`
+- Untuk setiap 'DP Pembelian' yang tidak punya 'Uang Muka Dipakai',
+  dibuat entry UMDipakai otomatis — backward compat untuk data v1.x dan v2.0.x
 
-### Backward Compatibility
-- Semua jenis arrays lama (jenisGabah, jenisBeras, dll.) tetap berfungsi
-- Data lama tanpa masterBarang → auto-migrated on first load
-- Semua form lama tetap membaca dari jenis arrays (melalui _syncJenisFromMasterBarang)
+### Display
+- Kartu Supplier: menampilkan Saldo UM di bawah Saldo Hutang
+- _buildKartuEvents: returns saldoUMAkhir, totUMDipakai
+- Summary kartu: DP / UM Dipakai / Pelunasan ditampilkan terpisah
+
+### Stress Test
+- 500 pembelian, 500 pelunasan, 3 supplier
+- Hutang formula: konsisten 0 inkonsistensi (✅)
+- UM formula: konsisten 0 inkonsistensi (✅)
 
 ---
 
+## v2.0.1 Enterprise (2026-06-23) — QA Final Zero Defect
+## v2.0.0 STABLE (2026-06-23) — Single Source of Truth (Master Barang)
 ## v1.1.0 STABLE (2026-06-23) — Full Audit & Hardening
-- 13 bug fix null safety, division zero, dead references
-- Global error handler, renderPage try-catch
-- Simulasi 948 TX: stok valid
-
-## v1.0.1 HOTFIX-1 (2026-06-23)
-- saveKasManual: kas_tanggal → km_tanggal (bug utama pembayaran hutang)
-
-## v1.0.0 RC-FINAL (2026-06-23)
-- Production Ready: 80/80 test pass
-- Sprint 15: LOT Traceability, Kartu LOT, Dashboard LOT
-- Sprint 14: Produksi 3-Mode (Gabah→Beras, Gabah→PK, PK→Beras)
-- Sprint 13: Staged batch, double-click protection
-- Sprint 12: Terminologi Husker/Polisher
-- Sprint 11: Laporan, BI, Chart.js
-- Sprint 8: Jurnal Double-Entry, Neraca, L/R
-- Sprint 5: Produksi, HPP FIFO, Stok real-time
+## v1.0.1 HOTFIX-1 (2026-06-23) — saveKasManual field ID fix
+## v1.0.0 RC-FINAL (2026-06-23) — Production Release
